@@ -1,6 +1,8 @@
 import { Navbar } from "../../components/navbar/Navbar";
-import hero_banner  from "../../assets/hero_banner.jpg";
+import hero_banner from "../../assets/hero_banner.jpg";
 import hero_title from "../../assets/hero_title.png";
+import play_icon from "../../assets/play_icon.png";
+import info_icon from "../../assets/info_icon.png";
 import "./Home.css";
 
 export function Home() {
@@ -16,6 +18,16 @@ export function Home() {
             in morder Istanbul embarks on a quest to save the city from an
             imortal enemy.
           </p>
+          <div className="hero-btns">
+            <button className="btn">
+              <img src={play_icon} alt="" />
+              Play
+            </button>
+            <button className="btn dark-btn">
+              <img src={info_icon} alt="" />
+              Info
+            </button>
+          </div>
         </div>
       </div>
     </div>
