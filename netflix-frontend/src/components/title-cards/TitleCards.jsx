@@ -3,7 +3,7 @@ import axios from "axios";
 
 import "./TitleCards.css";
 
-export function TitleCards({ title }) {
+export function TitleCards({ title, category }) {
   const [apiData, setApiData] = useState([]);
   const cardsRef = useRef();
 
@@ -24,7 +24,9 @@ export function TitleCards({ title }) {
   useEffect(() => {
     axios
       .get(
-        "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+        `https://api.themoviedb.org/3/movie/${
+          category ? category : "now_playing"
+        }?language=en-US&page=1`,
         options
       )
       .then((response) => {

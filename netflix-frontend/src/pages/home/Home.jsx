@@ -34,12 +34,11 @@ export function Home() {
         </div>
       </div>
       <div className="more-cards">
-        <TitleCards title={"Blockbuster Movies"} />
-        <TitleCards title={"Only on Netflix"} />
-        <TitleCards title={"Upcoming Movies"} />
-        <TitleCards title={"Top Pics for You"} />
+        <TitleCards title={"Blockbuster Movies"} category={"top_rated"} />
+        <TitleCards title={"Upcoming Movies"} category={"upcoming"} />
+        <TitleCards title={"Top Pics for You"} category={"popular"} />
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
