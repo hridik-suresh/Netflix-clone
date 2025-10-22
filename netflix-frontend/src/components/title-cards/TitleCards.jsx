@@ -1,8 +1,12 @@
-import { useRef, useEffect } from "react";
-import cards_data from "../../assets/cards/Cards_data";
+import { useRef, useEffect, useState } from "react";
+import axios from "axios";
+
 import "./TitleCards.css";
 
 export function TitleCards({ title }) {
+  const [apiData, setApiData] = useState([]);
+  const cardsRef = useRef();
+
   const options = {
     method: "GET",
     headers: {
@@ -12,19 +16,20 @@ export function TitleCards({ title }) {
     },
   };
 
-  const cardsRef = useRef();
   const handleWheel = (event) => {
     event.preventDefault();
     cardsRef.current.scrollLeft += event.deltaY;
   };
 
   useEffect(() => {
-    fetch(
-      "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
-      options
-    )
-      .then((res) => res.json())
-      .then((res) => console.log(res))
+    axios
+      .get(
+        "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+        options
+      )
+      .then((response) => {
+        setApiData(response.data.results);
+      })
       .catch((err) => console.error(err));
 
     cardsRef.current.addEventListener("wheel", handleWheel);
@@ -34,11 +39,14 @@ export function TitleCards({ title }) {
     <div className="titile-cards">
       <h2>{title ? title : "Popular on Netflix"}</h2>
       <div className="card-list" ref={cardsRef}>
-        {cards_data.map((card, index) => {
+        {apiData.map((card, index) => {
           return (
             <div className="card" key={index}>
-              <img src={card.image} alt="" />
-              <p>{card.name}</p>
+              <img
+                src={`https://image.tmdb.org/t/p/w500${card.backdrop_path}`}
+                alt=""
+              />
+              <p>{card.original_title}</p>
             </div>
           );
         })}
