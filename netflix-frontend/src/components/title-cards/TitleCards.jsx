@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router";
 
 import "./TitleCards.css";
 
@@ -43,13 +44,13 @@ export function TitleCards({ title, category }) {
       <div className="card-list" ref={cardsRef}>
         {apiData.map((card, index) => {
           return (
-            <div className="card" key={index}>
+            <Link to={`player/${card.id}`} className="card" key={index}>
               <img
                 src={`https://image.tmdb.org/t/p/w500${card.backdrop_path}`}
                 alt=""
               />
               <p>{card.original_title}</p>
-            </div>
+            </Link >
           );
         })}
       </div>
